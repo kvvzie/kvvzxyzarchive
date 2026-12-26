@@ -1,0 +1,139 @@
+.donations-wrapper {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.donations-heading {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.leaderboard-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#leaderboard {
+  margin-top: 16px;
+  font-family: Arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#leaderboard th,
+#leaderboard td {
+  border: 1px solid #666;
+  padding: 8px;
+  text-align: center;
+}
+
+#leaderboard th {
+  background-color: #222;
+  color: #f2f2f2;
+}
+
+.fishy {
+  color: rgb(29, 170, 128);
+}
+
+.rainbow-text {
+  animation: rainbow-text 5s linear infinite;
+  font-weight: bold;
+}
+
+@keyframes rainbow-text {
+  0% {
+    color: #ff0000;
+  }
+  16% {
+    color: #ff9900;
+  }
+  33% {
+    color: #ffff00;
+  }
+  50% {
+    color: #33cc33;
+  }
+  66% {
+    color: #3399ff;
+  }
+  83% {
+    color: #9900ff;
+  }
+  100% {
+    color: #ff0000;
+  }
+}
+
+.second-text-2 {
+  animation: second-text-2 5s linear infinite;
+  font-weight: bold;
+}
+
+@keyframes second-text-2 {
+  0% {
+    color: #bd0000;
+  }
+  16% {
+    color: #bd7400;
+  }
+  33% {
+    color: #bdbd00;
+  }
+  50% {
+    color: #239123;
+  }
+  66% {
+    color: #256cb3;
+  }
+  83% {
+    color: #6a03af;
+  }
+  100% {
+    color: #bd0000;
+  }
+}
+
+.third-text-3 {
+  animation: third-text-3 5s linear infinite;
+  font-weight: bold;
+}
+
+@keyframes third-text-3 {
+  0% {
+    color: #970000;
+  }
+  16% {
+    color: #977400;
+  }
+  33% {
+    color: #979700;
+  }
+  50% {
+    color: #186418;
+  }
+  66% {
+    color: #1e568f;
+  }
+  83% {
+    color: #4a027a;
+  }
+  100% {
+    color: #970000;
+  }
+}
+
+@media (max-width: 768px) {
+  .donations-heading {
+    font-size: 24px;
+  }
+
+  #leaderboard th,
+  #leaderboard td {
+    padding: 6px 5px;
+    font-size: 12.5px;
+    word-break: break-word;
+  }
+}

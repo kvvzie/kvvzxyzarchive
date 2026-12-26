@@ -1,0 +1,339 @@
+.taskbar {
+  --taskbar-bg: url('../../assets/images/taskbar/taskbar.webp');
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+}
+
+/* Left gradient bar — stretches seamlessly to any monitor width without tiling */
+.taskbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 352px;
+  background-image: var(--taskbar-bg);
+  background-position: left center;
+  background-size: 6000px 100%;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Right tray art — pinned at exact 1:1 aspect ratio (440px * 40/50 = 352px) */
+.taskbar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 352px;
+  background-image: var(--taskbar-bg);
+  background-position: right center;
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.taskbarItems {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 0 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: relative;
+  z-index: 1;
+}
+
+.taskbarItems::-webkit-scrollbar {
+  display: none;
+}
+
+/* Frutiger Aero / Windows XP glossy taskbar button pills */
+.taskbarItem {
+  height: 28px;
+  padding: 0 9px 0 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(0, 0, 0, 0.14) 52%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 3px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.taskbarItem:hover {
+  border-color: rgba(255, 255, 255, 0.72);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.26) 48%,
+    rgba(255, 255, 255, 0.12) 52%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 0 8px rgba(180, 225, 255, 0.55);
+}
+
+.taskbarItem.active {
+  border-color: rgba(220, 245, 255, 0.9);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(195, 232, 255, 0.34) 48%,
+    rgba(0, 20, 60, 0.22) 52%,
+    rgba(170, 220, 255, 0.36) 100%
+  );
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.35),
+    0 0 9px rgba(140, 210, 255, 0.65);
+}
+
+.taskbarItem.minimized {
+  opacity: 0.72;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+}
+
+.taskbarItem img.taskbarIcon {
+  height: 18px;
+  width: auto;
+  vertical-align: middle;
+  margin-right: 5px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+.taskbarlogo {
+  -webkit-filter: drop-shadow(5px 5px 5px #183d00);
+  filter: drop-shadow(5px 5px 5px #183d00);
+  height: 40px;
+  width: auto;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: filter 0.12s ease;
+}
+
+.taskbarlogo:hover {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.75)) brightness(1.08);
+}
+
+.taskbarlogo.drain {
+  -webkit-filter: drop-shadow(5px 5px 5px #001605);
+  filter: drop-shadow(5px 5px 5px #001605);
+  height: 40px;
+}
+
+.taskbar.home.drain {
+  --taskbar-bg: url('../../assets/images/taskbardrainv2/taskbardrainv2.webp');
+}
+
+.taskbar.influence.mlg {
+  --taskbar-bg: url('../../assets/images/taskbarmlg/taskbarmlg.webp');
+}
+
+/* Interests smooth 3-layer taskbar crossfade (red / pink / green) */
+.taskbar.interests.s2010 {
+  transition: background-color 0.65s ease;
+}
+
+.taskbar.interests.s2010::before,
+.taskbar.interests.s2010::after {
+  display: none;
+}
+
+body.theme-red .taskbar.interests.s2010 {
+  background-color: #6b0707;
+}
+body.theme-pink .taskbar.interests.s2010 {
+  background-color: #7d1a40;
+}
+body.theme-green .taskbar.interests.s2010 {
+  background-color: #145210;
+}
+
+.taskbar-theme-layers {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.taskbar-theme-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.taskbar-theme-layer.active {
+  opacity: 1;
+}
+
+.taskbar-theme-layer.layer-red {
+  --taskbar-bg: url('../../assets/images/taskbar2010sred/taskbar2010sred.webp');
+}
+.taskbar-theme-layer.layer-pink {
+  --taskbar-bg: url('../../assets/images/taskbar2010spink/taskbar2010spink.webp');
+}
+.taskbar-theme-layer.layer-green {
+  --taskbar-bg: url('../../assets/images/taskbar2010sgreen/taskbar2010sgreen.webp');
+}
+
+.taskbar-theme-layer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 352px;
+  background-image: var(--taskbar-bg);
+  background-position: left center;
+  background-size: 6000px 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.taskbar-theme-layer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 352px;
+  background-image: var(--taskbar-bg);
+  background-position: right center;
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.taskbarlogo-stack {
+  display: inline-block;
+  position: relative;
+  line-height: 0;
+}
+
+.taskbarlogo-img {
+  display: block;
+  height: 100%;
+  width: auto;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  pointer-events: none;
+}
+
+.taskbarlogo-img.base {
+  position: relative;
+}
+
+.taskbarlogo-img.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.taskbarlogo-img.active {
+  opacity: 1;
+}
+
+.taskbarlogo.interests.s2010 {
+  height: 40px;
+  transition: filter 0.65s ease;
+}
+
+body.theme-red .taskbarlogo.interests.s2010 {
+  filter: drop-shadow(5px 5px 5px #810000);
+  -webkit-filter: drop-shadow(5px 5px 5px #810000);
+}
+body.theme-pink .taskbarlogo.interests.s2010 {
+  filter: drop-shadow(5px 5px 5px #9b1940);
+  -webkit-filter: drop-shadow(5px 5px 5px #9b1940);
+}
+body.theme-green .taskbarlogo.interests.s2010 {
+  filter: drop-shadow(5px 5px 5px #005500);
+  -webkit-filter: drop-shadow(5px 5px 5px #005500);
+}
+
+body.theme-red .taskbarlogo.interests.s2010:hover,
+body.theme-pink .taskbarlogo.interests.s2010:hover,
+body.theme-green .taskbarlogo.interests.s2010:hover {
+  transition: filter 0.14s ease;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.75)) brightness(1.08);
+  -webkit-filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.75)) brightness(1.08);
+}
+
+@media (max-width: 768px) {
+  .taskbar {
+    height: calc(48px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: border-box;
+  }
+
+  .taskbar::before,
+  .taskbar-theme-layer::before {
+    right: 0;
+  }
+
+  .taskbar::after,
+  .taskbar-theme-layer::after {
+    display: none;
+  }
+
+  .taskbarlogo,
+  .taskbarlogo.drain,
+  body.theme-red .taskbarlogo.interests.s2010,
+  body.theme-pink .taskbarlogo.interests.s2010,
+  body.theme-green .taskbarlogo.interests.s2010 {
+    height: 44px;
+  }
+
+  .taskbarItems {
+    gap: 5px;
+    padding: 0 8px 0 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .taskbarItem {
+    height: 34px;
+    padding: 0 10px 0 7px;
+    font-size: 13px;
+  }
+}

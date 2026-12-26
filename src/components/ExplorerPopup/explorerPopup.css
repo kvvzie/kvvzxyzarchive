@@ -1,0 +1,41 @@
+#explorer .explorer-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+}
+
+#explorer .explorer-row img {
+  height: 18px;
+  width: auto;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+#explorer .explorer-row .coral {
+  margin: 0;
+}
+
+#explorer .explorer-content {
+  padding: 5px;
+}
+
+@media (max-width: 768px) {
+  #explorer .explorer-content {
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #explorer .explorer-row {
+    gap: 10px;
+    padding: 4px 2px;
+    font-size: 18px;
+  }
+
+  #explorer .explorer-row img {
+    height: 24px;
+  }
+}

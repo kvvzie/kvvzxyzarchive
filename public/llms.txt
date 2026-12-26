@@ -1,0 +1,28 @@
+# kvvz.xyz
+
+> kvvzie's personal website in a retro Windows XP / Frutiger Aero desktop style, self-hosted on a Raspberry Pi 5.
+
+## Pages
+
+- [Home](https://kvvz.xyz/): main desktop window with intro, interactive XP taskbar, music player, live Spotify status (spyify), global live chat, and fake retro pop-up ads with a built-in ad blocker.
+- [Interests](https://kvvz.xyz/interests): hobbies and stuff kvvzie is into, including retro consoles (Wii, Nintendo DS, CRT), music production, electronics, and DIY builds.
+- [Influence](https://kvvz.xyz/influence): artists, internet culture, and aesthetic inspirations behind the site.
+- [Pictures](https://kvvz.xyz/pictures): photo gallery with personal pictures, edits, friends, and cats.
+- [Donations](https://kvvz.xyz/donations): supporter wall and donation leaderboard.
+
+## Interactive Desktop Widgets
+
+- **Music Player**: plays kvvzie's own tracks and curated MP3s with custom volume curve, seek bar, and track history.
+- **Spyify**: shows live currently-playing or last-played Spotify track over WebSocket.
+- **Global Chat**: real-time WebSocket chat box shared across visitors.
+- **AdBlocker**: toggles the built-in retro pop-up ads on or off and counts blocked ads.
+
+## Links
+
+- SoundCloud: https://soundcloud.com/sillygwrl
+- GitHub: https://github.com/kvvzie
+- YouTube: https://www.youtube.com/@kvvzzz
+- Twitch: https://www.twitch.tv/kvvzie
+- Twitter / X: https://x.com/kvvzie
+- Bluesky: https://bsky.app/profile/kvvz.xyz
+- Instagram: https://www.instagram.com/wielkikutasbobra

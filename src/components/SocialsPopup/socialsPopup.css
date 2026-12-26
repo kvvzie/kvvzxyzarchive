@@ -1,0 +1,66 @@
+#socials {
+  min-width: 162px;
+}
+
+/* scoped to #socials so nothing leaks */
+#socials .popup-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#socials .popup-row img {
+  height: 18px;
+  width: auto;
+  display: inline-block; /* explicit — immune to global img resets */
+  flex-shrink: 0;
+}
+
+.instagram {
+  text-shadow: 1px 1px 3px rgba(223, 155, 54, 0.6);
+}
+.instagram:hover {
+  text-shadow: 1px 1px 8px rgba(223, 155, 54, 1);
+}
+.youtube {
+  text-shadow: 1px 1px 3px rgba(255, 0, 0, 0.6);
+}
+.youtube:hover {
+  text-shadow: 1px 1px 3px rgba(255, 0, 0, 1);
+}
+.twitch {
+  text-shadow: 1px 1px 3px rgba(102, 51, 153, 0.6);
+}
+.twitch:hover {
+  text-shadow: 1px 1px 3px rgba(102, 51, 153, 1);
+}
+.bluesky {
+  text-shadow: 1px 1px 3px rgba(41, 115, 212, 0.6);
+}
+.bluesky:hover {
+  text-shadow: 1px 1px 8px rgba(41, 115, 212, 1);
+}
+.twitter {
+  text-shadow: 1px 1px 3px rgba(11, 7, 212, 0.6);
+}
+.twitter:hover {
+  text-shadow: 1px 1px 3px rgba(11, 7, 212, 1);
+}
+.github {
+  text-shadow: 1px 1px 3px rgba(32, 32, 32, 0.6);
+}
+.github:hover {
+  text-shadow: 1px 1px 3px rgba(32, 32, 32, 1);
+}
+
+@media (max-width: 768px) {
+  #socials .popup-row {
+    gap: 10px;
+    padding: 5px 8px;
+    font-size: 18px;
+  }
+
+  #socials .popup-row img {
+    height: 24px;
+  }
+}

@@ -1,0 +1,191 @@
+@font-face {
+  font-family: 'RedactionAd';
+  src: url('../../assets/fonts/Redaction50-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.adPopupContent {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+.adBanner {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+}
+
+/* Custom interactive retro popup ad for simple-sleep-journal.kvvz.xyz */
+.sj-ad {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #0b0b0d;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    #ffffff;
+  font-family: Georgia, serif;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.sj-ad-ticker {
+  background: #000000;
+  color: #ffffff;
+  padding: 3px 8px;
+  text-align: center;
+  font-family: monospace;
+  font-size: 11.5px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  border-bottom: 1px dashed #666;
+  flex-shrink: 0;
+}
+
+.sj-ad-blink {
+  display: inline-block;
+  animation: sjBlink 0.9s steps(2, start) infinite;
+}
+
+@keyframes sjBlink {
+  0%,
+  55% {
+    color: #9eff00;
+  }
+  56%,
+  100% {
+    color: #ffffff;
+  }
+}
+
+.sj-ad-body {
+  flex: 1;
+  min-height: 0;
+  margin: 7px;
+  padding: 9px 11px;
+  border: 1.5px dashed #161618;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.sj-ad-icon-box {
+  width: 70px;
+  height: 70px;
+  border-radius: 11px;
+  border: 1.5px solid #111111;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 2px 2px 0 #111111;
+  animation: sjThemeFlip 2.8s steps(2, start) infinite;
+}
+
+@keyframes sjThemeFlip {
+  0%,
+  65% {
+    background: #ffffff;
+    filter: none;
+  }
+  66%,
+  100% {
+    background: #ffffff;
+    filter: invert(1);
+  }
+}
+
+.sj-ad-icon {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.sj-ad-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sj-ad-title {
+  font-family: 'RedactionAd', Georgia, serif;
+  font-size: 22px;
+  line-height: 0.98;
+  color: #000000;
+  letter-spacing: -0.02em;
+}
+
+.sj-ad-sub {
+  font-size: 13px;
+  line-height: 1.2;
+  color: #2b2d33;
+  font-weight: normal;
+}
+
+.sj-ad-tags {
+  font-family: monospace;
+  font-size: 10.5px;
+  line-height: 1.15;
+  color: #5b6069;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sj-ad-cta {
+  align-self: flex-start;
+  margin-top: 5px;
+  padding: 3px 11px;
+  border-radius: 5px;
+  border: 1px solid #000000;
+  background: #000000;
+  color: #ffffff;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  box-shadow: 2px 2px 0 #8a8f99;
+  animation: sjCtaPulse 1.1s steps(2, start) infinite;
+}
+
+@keyframes sjCtaPulse {
+  0%,
+  55% {
+    background: #000000;
+    color: #9eff00;
+  }
+  56%,
+  100% {
+    background: #ffffff;
+    color: #000000;
+  }
+}
+
+.sj-ad:hover .sj-ad-cta {
+  animation: none;
+  background: #9eff00;
+  color: #000000;
+}

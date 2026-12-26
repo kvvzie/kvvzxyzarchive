@@ -1,0 +1,190 @@
+.desktop-icons {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  bottom: 50px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px 10px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.desktop-icon {
+  pointer-events: auto;
+  width: 78px;
+  padding: 6px 4px 5px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  font-family: 'Comic Sans MS', sans-serif;
+  font-weight: bold;
+  color: #fff;
+  outline: none;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease,
+    transform 0.08s ease;
+}
+
+.desktop-icon:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(210, 240, 255, 0.36) 0%,
+    rgba(115, 192, 255, 0.28) 49%,
+    rgba(78, 162, 245, 0.36) 51%,
+    rgba(130, 206, 255, 0.32) 100%
+  );
+  border-color: rgba(190, 232, 255, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 2px 8px rgba(0, 50, 120, 0.35);
+}
+
+.desktop-icon.selected {
+  background: linear-gradient(
+    180deg,
+    rgba(180, 228, 255, 0.52) 0%,
+    rgba(88, 174, 255, 0.44) 49%,
+    rgba(46, 138, 235, 0.52) 51%,
+    rgba(110, 194, 255, 0.48) 100%
+  );
+  border-color: rgba(210, 240, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 0 10px rgba(80, 175, 255, 0.5);
+}
+
+.desktop-icon:active {
+  transform: scale(0.96);
+}
+
+/* Variant-matched desktop highlight tints */
+.desktop-variant-home .desktop-icon:hover,
+.desktop-variant-home .desktop-icon.selected {
+  background: linear-gradient(
+    180deg,
+    rgba(215, 225, 238, 0.38) 0%,
+    rgba(128, 136, 164, 0.32) 49%,
+    rgba(85, 90, 118, 0.42) 51%,
+    rgba(150, 162, 186, 0.36) 100%
+  );
+  border-color: rgba(210, 220, 240, 0.8);
+}
+
+body.theme-red .desktop-variant-interests .desktop-icon:hover,
+body.theme-red .desktop-variant-interests .desktop-icon.selected {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 175, 175, 0.42) 0%,
+    rgba(215, 55, 55, 0.38) 50%,
+    rgba(245, 115, 115, 0.42) 100%
+  );
+  border-color: rgba(255, 200, 200, 0.85);
+}
+
+body.theme-pink .desktop-variant-interests .desktop-icon:hover,
+body.theme-pink .desktop-variant-interests .desktop-icon.selected {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 200, 225, 0.46) 0%,
+    rgba(230, 95, 155, 0.4) 50%,
+    rgba(255, 155, 200, 0.46) 100%
+  );
+  border-color: rgba(255, 215, 235, 0.9);
+}
+
+body.theme-green .desktop-variant-interests .desktop-icon:hover,
+body.theme-green .desktop-variant-interests .desktop-icon.selected {
+  background: linear-gradient(
+    180deg,
+    rgba(190, 255, 180, 0.42) 0%,
+    rgba(65, 195, 75, 0.38) 50%,
+    rgba(125, 235, 125, 0.42) 100%
+  );
+  border-color: rgba(205, 255, 200, 0.85);
+}
+
+.desktop-icon-art {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.desktop-icon-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+}
+
+.desktop-shortcut-overlay {
+  position: absolute;
+  left: 1px;
+  bottom: 1px;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+
+.desktop-icon-label {
+  font-size: 12px;
+  line-height: 1.15;
+  text-align: center;
+  word-break: break-word;
+  color: #ffffff;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 4px rgba(0, 0, 0, 0.95),
+    1px 1px 1px rgba(0, 0, 0, 0.9);
+}
+
+@media (max-width: 768px) {
+  .desktop-icons {
+    top: 16px;
+    left: 10px;
+    right: 10px;
+    bottom: calc(58px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    justify-items: center;
+    gap: 14px 8px;
+    overflow-y: auto;
+    pointer-events: none;
+  }
+
+  .desktop-icon {
+    width: 92px;
+    padding: 8px 4px 6px;
+  }
+
+  .desktop-icon-art {
+    width: 52px;
+    height: 52px;
+  }
+
+  .desktop-icon-img,
+  .desktop-shortcut-overlay {
+    width: 50px;
+    height: 50px;
+  }
+
+  .desktop-icon-label {
+    font-size: 13px;
+  }
+}

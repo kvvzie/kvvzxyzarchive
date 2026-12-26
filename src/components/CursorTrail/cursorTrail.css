@@ -1,0 +1,121 @@
+@keyframes rainbow {
+  0% {
+    background-color: #ff000060;
+  }
+  8% {
+    background-color: #ff990060;
+  }
+  16% {
+    background-color: #ffff0060;
+  }
+  32% {
+    background-color: #33cc3360;
+  }
+  40% {
+    background-color: #3399ff60;
+  }
+  48% {
+    background-color: #9900ff60;
+  }
+  56% {
+    background-color: #ff000060;
+  }
+  64% {
+    background-color: #ff990060;
+  }
+  72% {
+    background-color: #ffff0060;
+  }
+  80% {
+    background-color: #33cc3360;
+  }
+  88% {
+    background-color: #3399ff60;
+  }
+  96% {
+    background-color: #9900ff60;
+  }
+  100% {
+    background-color: #ff000060;
+  }
+}
+
+@keyframes rainbow2 {
+  0%,
+  40% {
+    background-color: #ffffff79;
+  }
+  48% {
+    background-color: #d1d1d160;
+  }
+  56% {
+    background-color: #c7c5c560;
+  }
+  64%,
+  100% {
+    background-color: #3b3a3a80;
+  }
+}
+
+@keyframes bi-taril {
+  0%,
+  40% {
+    background-color: #d60270;
+  }
+  50% {
+    background-color: #9b4f96;
+  }
+  70% {
+    background-color: #0038a8;
+  }
+}
+
+@keyframes fade {
+  0% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.cursor-trail {
+  position: fixed;
+  width: 8px;
+  height: 10px;
+  border-radius: 80%;
+  pointer-events: none;
+  animation:
+    rainbow 1s linear infinite,
+    fade 2s forwards;
+  opacity: 0.9;
+  z-index: 99999;
+}
+
+.cursor-trail2 {
+  position: fixed;
+  width: 8px;
+  height: 10px;
+  border-radius: 80%;
+  pointer-events: none;
+  animation:
+    rainbow2 1s linear infinite,
+    fade 2s forwards;
+  opacity: 0.9;
+  z-index: 99999;
+}
+
+.cursor-trail-bi {
+  position: fixed;
+  width: 8px;
+  height: 10px;
+  border-radius: 80%;
+  pointer-events: none;
+  animation:
+    bi-taril 1s linear infinite,
+    fade 2s forwards;
+  opacity: 0.9;
+  z-index: 99999;
+}

@@ -1,0 +1,263 @@
+.aero-context-menu {
+  position: fixed;
+  z-index: 2500;
+  min-width: 186px;
+  padding: 4px;
+  border-radius: 7px;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 253, 255, 0.94) 0%,
+    rgba(229, 241, 254, 0.9) 52%,
+    rgba(216, 234, 252, 0.92) 100%
+  );
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(72, 130, 198, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 24px rgba(0, 20, 58, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+  color: #10203a;
+  font-family: 'Comic Sans MS', sans-serif;
+  font-size: 13px;
+  text-align: left;
+  user-select: none;
+  animation: aeroMenuIn 0.1s ease-out;
+}
+
+@keyframes aeroMenuIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.context-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px 5px 4px;
+  font-size: 12px;
+  font-weight: bold;
+  color: rgba(25, 55, 95, 0.85);
+  border-bottom: 1px solid rgba(70, 125, 190, 0.24);
+  margin-bottom: 3px;
+  letter-spacing: 0.2px;
+}
+
+.context-menu-header-gutter {
+  border-right-color: transparent;
+}
+
+.context-menu-header-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.context-menu-header-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.context-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    background 0.1s ease,
+    border-color 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.context-menu-gutter {
+  width: 22px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-right: 1px solid rgba(70, 125, 190, 0.2);
+  padding-right: 4px;
+}
+
+.context-menu-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.28));
+}
+
+.context-menu-label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.context-menu-hint {
+  font-size: 10px;
+  opacity: 0.65;
+  margin-left: 6px;
+}
+
+.context-menu-item:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(222, 244, 255, 0.96) 0%,
+    rgba(164, 218, 255, 0.85) 48%,
+    rgba(126, 198, 255, 0.9) 51%,
+    rgba(176, 226, 255, 0.94) 100%
+  );
+  border-color: rgba(65, 152, 235, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 4px rgba(35, 115, 200, 0.25);
+  color: #062145;
+}
+
+.context-menu-item.danger:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 224, 224, 0.96) 0%,
+    rgba(255, 155, 155, 0.85) 48%,
+    rgba(240, 110, 110, 0.9) 51%,
+    rgba(255, 170, 170, 0.94) 100%
+  );
+  border-color: rgba(205, 58, 58, 0.85);
+  color: #5c0707;
+}
+
+.context-menu-divider {
+  height: 1px;
+  margin: 4px 6px 4px 30px;
+  background: linear-gradient(
+    90deg,
+    rgba(70, 125, 190, 0.35),
+    rgba(255, 255, 255, 0.85)
+  );
+}
+
+/* Home / Draincore smoky glass theme */
+.aero-context-menu.home.drain {
+  background: linear-gradient(
+    180deg,
+    rgba(235, 240, 246, 0.9) 0%,
+    rgba(196, 202, 218, 0.88) 52%,
+    rgba(176, 180, 198, 0.92) 100%
+  );
+  border-color: rgba(64, 62, 82, 0.88);
+  color: #1c1b29;
+}
+
+.aero-context-menu.home.drain .context-menu-header {
+  color: rgba(45, 42, 66, 0.78);
+  border-bottom-color: rgba(64, 62, 82, 0.22);
+}
+
+.aero-context-menu.home.drain .context-menu-gutter {
+  border-right-color: rgba(64, 62, 82, 0.22);
+}
+
+.aero-context-menu.home.drain .context-menu-item:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(220, 232, 242, 0.96) 0%,
+    rgba(155, 165, 194, 0.88) 49%,
+    rgba(118, 120, 152, 0.92) 51%,
+    rgba(162, 174, 202, 0.94) 100%
+  );
+  border-color: rgba(74, 72, 102, 0.88);
+  color: #11101d;
+}
+
+/* Interests 2010s themed Aero glass with smooth @property transitions */
+@property --cm-bg-top {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 240, 240, 0.94);
+}
+@property --cm-bg-bot {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 208, 208, 0.9);
+}
+
+.aero-context-menu.interests.s2010 {
+  background: linear-gradient(180deg, var(--cm-bg-top) 0%, var(--cm-bg-bot) 100%);
+  transition:
+    --cm-bg-top 0.65s ease,
+    --cm-bg-bot 0.65s ease,
+    border-color 0.65s ease,
+    color 0.65s ease;
+}
+
+body.theme-red .aero-context-menu.interests.s2010 {
+  --cm-bg-top: rgba(255, 240, 240, 0.94);
+  --cm-bg-bot: rgba(255, 208, 208, 0.9);
+  border-color: rgba(168, 28, 28, 0.85);
+  color: #420707;
+}
+body.theme-red .aero-context-menu.interests.s2010 .context-menu-item:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 204, 204, 0.95) 0%,
+    rgba(232, 92, 92, 0.88) 50%,
+    rgba(250, 145, 145, 0.92) 100%
+  );
+  border-color: rgba(175, 22, 22, 0.9);
+  color: #360202;
+}
+
+body.theme-pink .aero-context-menu.interests.s2010 {
+  --cm-bg-top: rgba(255, 242, 248, 0.94);
+  --cm-bg-bot: rgba(255, 214, 232, 0.9);
+  border-color: rgba(188, 52, 102, 0.85);
+  color: #4d0a24;
+}
+body.theme-pink .aero-context-menu.interests.s2010 .context-menu-item:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 215, 232, 0.95) 0%,
+    rgba(235, 118, 164, 0.88) 50%,
+    rgba(252, 165, 202, 0.92) 100%
+  );
+  border-color: rgba(195, 52, 108, 0.9);
+  color: #40051b;
+}
+
+body.theme-green .aero-context-menu.interests.s2010 {
+  --cm-bg-top: rgba(242, 255, 240, 0.94);
+  --cm-bg-bot: rgba(208, 248, 204, 0.9);
+  border-color: rgba(45, 148, 45, 0.85);
+  color: #093506;
+}
+body.theme-green .aero-context-menu.interests.s2010 .context-menu-item:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(208, 255, 198, 0.95) 0%,
+    rgba(104, 218, 96, 0.88) 50%,
+    rgba(155, 242, 148, 0.92) 100%
+  );
+  border-color: rgba(38, 152, 36, 0.9);
+  color: #052903;
+}

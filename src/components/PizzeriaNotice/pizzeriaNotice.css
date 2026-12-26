@@ -1,0 +1,197 @@
+.pizzeria-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(6, 12, 26, 0.42);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+}
+
+.pizzeria-dialog {
+  width: min(440px, calc(100vw - 24px));
+  border-radius: 8px 8px 4px 4px;
+  border: 1px solid rgba(18, 48, 108, 0.9);
+  background: linear-gradient(180deg, #f6f8fc 0%, #e9eef6 60%, #dde5f2 100%);
+  box-shadow:
+    0 16px 40px rgba(0, 12, 42, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.55) inset;
+  overflow: hidden;
+  user-select: none;
+  color: #141c2b;
+  font-family: 'Comic Sans MS', sans-serif;
+  text-align: left;
+  animation: pizzeriaPopIn 0.18s ease-out;
+}
+
+@keyframes pizzeriaPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pizzeria-header {
+  cursor: default;
+}
+
+.pizzeria-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px 14px;
+}
+
+.pizzeria-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(120, 80, 0, 0.32));
+}
+
+.pizzeria-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pizzeria-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pizzeria-heading {
+  font-size: 13.5px;
+  line-height: 1.28;
+  color: #131c2e;
+}
+
+.pizzeria-sub {
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 1.35;
+  color: #3c4d68;
+}
+
+.pizzeria-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(95, 125, 168, 0.35),
+    rgba(95, 125, 168, 0.1)
+  );
+}
+
+.pizzeria-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 16px 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(218, 228, 242, 0.78) 0%,
+    rgba(202, 214, 232, 0.92) 100%
+  );
+  border-top: 1px solid rgba(110, 138, 178, 0.32);
+}
+
+.pizzeria-btn {
+  min-width: 88px;
+  padding: 5px 18px;
+  border-radius: 4px;
+  border: 1px solid #3c7fb1;
+  background: linear-gradient(
+    180deg,
+    #f5faff 0%,
+    #dceeff 48%,
+    #b7dbff 52%,
+    #d4ebff 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 3px rgba(0, 35, 85, 0.25);
+  color: #0b2447;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  outline: none;
+  transition:
+    filter 0.12s ease,
+    box-shadow 0.12s ease,
+    transform 0.08s ease;
+}
+
+.pizzeria-btn:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 8px rgba(72, 168, 255, 0.75);
+}
+
+.pizzeria-btn:active {
+  transform: scale(0.96);
+}
+
+/* Home / Draincore variant */
+.pizzeria-dialog.home.drain {
+  border-color: rgba(46, 44, 62, 0.92);
+  background: linear-gradient(180deg, #f0f2f7 0%, #dcdde8 100%);
+}
+.pizzeria-dialog.home.drain .pizzeria-footer {
+  background: linear-gradient(
+    180deg,
+    rgba(196, 198, 214, 0.72) 0%,
+    rgba(176, 178, 198, 0.88) 100%
+  );
+  border-top-color: rgba(68, 66, 90, 0.28);
+}
+.pizzeria-dialog.home.drain .pizzeria-btn {
+  border-color: #545270;
+  background: linear-gradient(
+    180deg,
+    #f6f7fb 0%,
+    #dadce8 48%,
+    #bec0d4 52%,
+    #d6d8e6 100%
+  );
+  color: #1c1a2e;
+}
+
+/* Interests 2010s variants */
+.pizzeria-dialog.interests.s2010 {
+  transition: border-color 0.65s ease;
+}
+body.theme-red .pizzeria-dialog.interests.s2010 {
+  border-color: rgba(135, 16, 16, 0.92);
+}
+body.theme-pink .pizzeria-dialog.interests.s2010 {
+  border-color: rgba(155, 32, 78, 0.92);
+}
+body.theme-green .pizzeria-dialog.interests.s2010 {
+  border-color: rgba(24, 96, 20, 0.92);
+}
+
+@media (max-width: 480px) {
+  .pizzeria-body {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+}

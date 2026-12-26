@@ -1,0 +1,569 @@
+.popup {
+  position: absolute;
+  border: 1px solid rgba(0, 22, 72, 0.85);
+  border-radius: 7px 7px 2px 2px;
+  background-color: #fff;
+  width: 300px;
+  height: 200px;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  z-index: 10;
+  max-height: 90vh;
+  resize: both;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.popup.popup-focused {
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(180, 225, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.popup.always-on-top {
+  z-index: 950 !important;
+}
+
+.popup .coral,
+.popup .lime {
+  margin: 0;
+}
+
+.non-scalable {
+  resize: none;
+}
+.scrollable {
+  overflow-y: auto;
+}
+
+.popupHeader {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(66, 200, 253, 0.95) 0%,
+    rgba(54, 147, 247, 0.95) 12%,
+    rgba(54, 30, 230, 0.95) 54%,
+    rgb(25, 38, 236) 56%,
+    rgb(24, 28, 232) 62%,
+    rgba(31, 3, 130, 0.95) 100%
+  );
+  border-bottom: 2px solid #010368;
+  box-shadow:
+    rgba(29, 0, 133, 0.32) 0px 3px 8px,
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  border-top: 1px solid #4cc4ff;
+  border-left: 1px solid #077dcc;
+  border-right: 1px solid #0558c4;
+  color: #fff;
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  cursor: default;
+  user-select: none;
+  flex-shrink: 0;
+  transition: filter 0.14s ease;
+}
+
+/* Frutiger Aero glossy glass sheen across top half of titlebar */
+.popupHeader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  pointer-events: none;
+}
+
+.popup:not(.popup-focused) .popupHeader {
+  filter: saturate(0.76) brightness(0.95);
+}
+
+.popupHeaderLeft {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.popupHeaderTitle {
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15.5px;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.popupHeaderControls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.popupWinBtn {
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 1px 2px rgba(0, 0, 0, 0.38);
+  transition:
+    filter 0.12s ease,
+    box-shadow 0.12s ease,
+    transform 0.08s ease;
+}
+
+.popupWinBtn:active {
+  transform: scale(0.93);
+}
+
+.popupMinBtn {
+  background: linear-gradient(
+    180deg,
+    rgba(215, 240, 255, 0.72) 0%,
+    rgba(110, 178, 255, 0.55) 48%,
+    rgba(42, 118, 220, 0.68) 52%,
+    rgba(88, 162, 242, 0.72) 100%
+  );
+}
+
+.popupMinBtn:hover {
+  filter: brightness(1.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 8px rgba(130, 212, 255, 0.85);
+}
+
+.popupMinGlyph {
+  width: 8px;
+  height: 2.5px;
+  margin-top: 6px;
+  border-radius: 1px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+.popupCloseBtn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  width: 19px;
+  height: 19px;
+}
+
+.popupCloseBtn:hover {
+  filter: brightness(1.16) drop-shadow(0 0 5px rgba(255, 85, 75, 0.9));
+  box-shadow: none;
+}
+
+.popupBody {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.popupBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.popupBackdrop .popup-background-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.popup-background-container.dark-backdrop {
+  background-color: #000000;
+}
+
+.popupBody > .popupContent {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+}
+
+.popupContent {
+  position: relative;
+  max-height: 100vh;
+  height: 100%;
+  padding: 10px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: none;
+}
+
+.closeButton {
+  height: 19px;
+  width: 19px;
+  object-fit: contain;
+  display: block;
+}
+.popupIcon {
+  height: 20px;
+  width: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+
+.popup-background {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.popup-background-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.popup-background-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+/* variant: home/drain */
+.popup.home.drain {
+  background-color: #ffffffb9;
+  border-color: rgba(40, 40, 46, 0.9);
+}
+.popupHeader.home.drain {
+  background: linear-gradient(
+    to bottom,
+    rgba(128, 177, 185, 0.95) 0%,
+    rgba(127, 136, 172, 0.95) 12%,
+    rgba(81, 76, 100, 0.95) 54%,
+    rgb(89, 83, 114) 56%,
+    rgb(84, 80, 104) 62%,
+    rgb(44, 43, 49) 100%
+  );
+  border-bottom: 2px solid #28282b;
+  box-shadow:
+    rgba(64, 61, 74, 0.35) 0px 3px 8px,
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  border-top: 1px solid #aeb4d4;
+  border-left: 1px solid #767391;
+  border-right: 1px solid #6c6a7d;
+}
+.popup.home.drain .popupMinBtn {
+  background: linear-gradient(
+    180deg,
+    rgba(220, 228, 238, 0.65) 0%,
+    rgba(125, 130, 155, 0.55) 48%,
+    rgba(68, 66, 88, 0.72) 52%,
+    rgba(112, 114, 140, 0.72) 100%
+  );
+}
+.popup-background-img.home {
+  top: 0;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* variant: influence */
+.popup.influence {
+  background-color: #dde5f55e;
+}
+.popupHeader.influence {
+  background: linear-gradient(
+    to bottom,
+    rgba(66, 200, 253, 0.95) 0%,
+    rgba(54, 147, 247, 0.95) 12%,
+    rgba(54, 30, 230, 0.95) 54%,
+    rgb(25, 38, 236) 56%,
+    rgb(24, 28, 232) 62%,
+    rgba(31, 3, 130, 0.95) 100%
+  );
+  border-bottom: 2px solid #010368;
+  box-shadow:
+    rgba(29, 0, 133, 0.32) 0px 3px 8px,
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  border-top: 1px solid #4cc4ff;
+  border-left: 1px solid #077dcc;
+  border-right: 1px solid #0558c4;
+}
+.popup-background-container.influence.scrollble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+}
+.popup-background-img.influence.scrollble {
+  top: 0;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* variant: interests/s2010 */
+.popup-background-container.interests.scrollble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+}
+.popup-background-img.interests.scrollble {
+  top: 0;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Smooth @property color interpolation for Interests 2010s Aero titlebars */
+@property --ph-c1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(225, 89, 89, 0.95);
+}
+@property --ph-c2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(183, 45, 45, 0.95);
+}
+@property --ph-c3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(164, 1, 1, 0.95);
+}
+@property --ph-c4 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(170, 0, 0);
+}
+@property --ph-c5 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(160, 0, 0);
+}
+@property --ph-c6 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(55, 3, 3, 0.95);
+}
+@property --ph-shadow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(60, 1, 1, 0.32);
+}
+
+/* Scoped color-only transition so drag/resize stay 0ms instant */
+.popup.interests.s2010 {
+  transition:
+    background-color 0.65s ease,
+    border-color 0.65s ease;
+}
+
+body.theme-red .popup.interests.s2010 {
+  background-color: rgba(255, 0, 0, 0.5);
+  border-color: rgba(110, 8, 8, 0.9);
+}
+body.theme-pink .popup.interests.s2010 {
+  background-color: rgba(255, 105, 180, 0.5);
+  border-color: rgba(145, 24, 68, 0.9);
+}
+body.theme-green .popup.interests.s2010 {
+  background-color: rgba(0, 255, 0, 0.5);
+  border-color: rgba(16, 72, 10, 0.9);
+}
+
+.popupHeader.interests.s2010 {
+  background: linear-gradient(
+    to bottom,
+    var(--ph-c1) 0%,
+    var(--ph-c2) 12%,
+    var(--ph-c3) 54%,
+    var(--ph-c4) 56%,
+    var(--ph-c5) 62%,
+    var(--ph-c6) 100%
+  );
+  box-shadow:
+    var(--ph-shadow) 0px 3px 8px,
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition:
+    filter 0.14s ease,
+    --ph-c1 0.65s ease,
+    --ph-c2 0.65s ease,
+    --ph-c3 0.65s ease,
+    --ph-c4 0.65s ease,
+    --ph-c5 0.65s ease,
+    --ph-c6 0.65s ease,
+    --ph-shadow 0.65s ease,
+    border-color 0.65s ease;
+}
+
+body.theme-red .popupHeader.interests.s2010 {
+  --ph-c1: rgba(225, 89, 89, 0.95);
+  --ph-c2: rgba(183, 45, 45, 0.95);
+  --ph-c3: rgba(164, 1, 1, 0.95);
+  --ph-c4: rgb(170, 0, 0);
+  --ph-c5: rgb(160, 0, 0);
+  --ph-c6: rgba(55, 3, 3, 0.95);
+  --ph-shadow: rgba(60, 1, 1, 0.32);
+  border-bottom: 2px solid #420202;
+  border-top: 1px solid #f2a2a2;
+  border-left: 1px solid #dd6262;
+  border-right: 1px solid #cc4f4f;
+}
+body.theme-pink .popupHeader.interests.s2010 {
+  --ph-c1: rgba(238, 145, 171, 0.95);
+  --ph-c2: rgba(228, 80, 129, 0.95);
+  --ph-c3: rgba(200, 64, 107, 0.95);
+  --ph-c4: rgb(198, 82, 117);
+  --ph-c5: rgb(211, 65, 112);
+  --ph-c6: rgba(128, 26, 55, 0.95);
+  --ph-shadow: rgba(85, 5, 35, 0.32);
+  border-bottom: 2px solid #821d3a;
+  border-top: 1px solid #f7a2bc;
+  border-left: 1px solid #d55d7e;
+  border-right: 1px solid #c24d6d;
+}
+body.theme-green .popupHeader.interests.s2010 {
+  --ph-c1: rgba(182, 255, 155, 0.95);
+  --ph-c2: rgba(69, 228, 79, 0.95);
+  --ph-c3: rgba(69, 162, 19, 0.95);
+  --ph-c4: rgb(22, 157, 22);
+  --ph-c5: rgb(69, 143, 19);
+  --ph-c6: rgba(11, 47, 1, 0.95);
+  --ph-shadow: rgba(15, 51, 1, 0.32);
+  border-bottom: 2px solid #0d3101;
+  border-top: 1px solid #b4ffc0;
+  border-left: 1px solid #54ce6d;
+  border-right: 1px solid #47bb54;
+}
+
+#kvvzxyzpopup {
+  transform: translate(-50%, -50%);
+}
+
+[id^='ad-'] {
+  display: flex;
+  flex-direction: column;
+}
+
+[id^='ad-'] > :not(.popupHeader) {
+  flex: 1;
+  height: 0;
+  min-height: 0;
+}
+
+@media (max-width: 768px) {
+  .popup:not([id^='ad-']) {
+    resize: none;
+  }
+
+  #kvvzxyzpopup,
+  #chat {
+    position: fixed;
+    top: 8px !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: calc(56px + env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none;
+    transform: none !important;
+  }
+
+  #explorer,
+  #spyify,
+  #music,
+  #socials {
+    position: fixed;
+    left: 50% !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translate(-50%, -56%);
+    width: min(336px, calc(100vw - 24px)) !important;
+    min-width: 0;
+    height: auto !important;
+    max-height: calc(100dvh - 96px);
+  }
+
+  #adBlocker {
+    position: fixed;
+    left: 50% !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translate(-50%, -56%);
+    width: 230px !important;
+    height: 300px !important;
+  }
+
+  .popupHeader {
+    padding: 5px 8px;
+  }
+
+  .popupHeaderControls {
+    gap: 5px;
+  }
+
+  .popupWinBtn,
+  .popupCloseBtn,
+  .closeButton {
+    width: 24px;
+    height: 24px;
+  }
+
+  .popupMinGlyph {
+    width: 10px;
+    height: 3px;
+    margin-top: 8px;
+  }
+
+  .popupContent {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .popupContent.scrollble {
+    padding: 0;
+  }
+
+  .popupContent > * {
+    flex-shrink: 0;
+  }
+}
